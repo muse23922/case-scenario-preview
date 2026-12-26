@@ -450,7 +450,7 @@ html[data-font="l"] body{font-size:19px}
 @media print{.step-actions,.more-box>summary{display:none!important}.more-box{border:0}.more-body{padding:0}}
 
 /* ---- v13.1 Pachat ideas: one bottom bar, history groups, why ---- */
-.app{padding-bottom:8rem}
+.app{padding-bottom:9rem}
 .field,.hist-group,.more-box,.card{scroll-margin-bottom:96px}
 .bottom-nav.case-bar{grid-template-columns:1fr 1.4fr 1fr;align-items:stretch}
 .case-bar-btn{display:flex;align-items:center;justify-content:center;min-height:56px;
@@ -494,7 +494,7 @@ html[data-font="l"] body{font-size:19px}
    (iOS Safari ignores interactive-widget=resizes-content, so the meta
    alone is not enough there; where resizes-content works the layout
    viewport shrinks and --kb stays ~0, so there is no double lift). ---- */
-.app{padding-bottom:calc(8rem + var(--kb,0px))}
+.app{padding-bottom:calc(9rem + var(--kb,0px))}
 .field,.hist-group,.more-box,.card,input,textarea,select,[contenteditable]{
   scroll-margin-bottom:calc(96px + var(--kb,0px))}
 @media print{.bottom-nav{display:none!important}}
@@ -4606,7 +4606,7 @@ window.CASE_SCENARIO_FIREBASE_CONFIG = {
 </script>
 <script>
 'use strict';
-/* Case Scenario v13.2 — UX simplification + sheet deduplication + optional accounts/cloud sync (Firebase Auth +
+/* Case Scenario v13.3 — UX simplification + sheet deduplication + optional accounts/cloud sync (Firebase Auth +
    Firestore, local-first; guest mode unchanged). v10.1 badge-scroll,
    v10 QBank audit fixes + completion badge, v9 Pachat critique fixes,
    v8 Dr Amira additions, v7 multi-subject (IM/Psychiatry/Pediatrics/
@@ -5398,8 +5398,8 @@ if (typeof document !== 'undefined') (function () {
   function disclaimer() {
     return '<details class="footer-note about-box"><summary>' +
       L('عن الموقع والخصوصية والمصادر', 'About, privacy and sources') + '</summary><p>' + L(
-      'Case Scenario (v13.2) أداة تعليمية لطلبة طب أسيوط لتحضير الحالات والشيتس. اكتب الحروف الأولى بس، من غير اسم كامل ولا رقم قومي ولا تليفون. في وضع الضيف حالاتك على جهازك بس؛ ولو سجلت دخول، حالاتك وتقدمك وإعداداتك بتتزامن لحسابك انت بس وتلاقيها على أي جهاز. صور التحاليل والـECG بتفضل على الجهاز ومش بتتزامن. بنك الأسئلة وشيتات OSCE من مواد DocTorial ومصادر الدفعة كما هو مكتوب جنب كل سؤال، ومفيش بنوك من كتب تجارية. المحتوى للمراجعة والتدريب ولا يغني عن الحكم الإكلينيكي ولا محاضرات القسم. قوالب الباطنة وحدود العلامات الحيوية بتصرف من Allam’s Clinical Examination للدكتور M. Allam (2020-2021) مع أرقام الصفحات، وقوالب السايك فيها إضافات بتصرف من تفريغ OSCE د. أميرة، وقوالب الأطفال والنسا من شيتات وسيشنز OSCE وهاندأوتات الدفعات بتصرف وبمصدر كل قالب. شيتات أسيوط ومحاضرات القسم هي الأساس.',
-      'Case Scenario v13.2 is an educational case-preparation tool for Assiut medical students. Record initials only — no full name, national ID or phone number. In guest mode your cases stay on this device; if you sign in, your cases, progress and settings sync only to your own account for use on any device. Lab/ECG photos stay on the device and are not synced. The question bank and OSCE sheets come from DocTorial materials and batch sources, tagged beside each question, with no commercial textbook banks. Content is for revision and training and does not replace clinical judgement or department lectures. Internal-medicine templates and vital bands are paraphrased from Allam’s Clinical Examination, Dr M. Allam (2020-2021), with page refs; Psychiatry templates include paraphrased additions from Dr Amira’s OSCE transcript; Pediatrics and OB/GYN templates are paraphrased from our OSCE session sheets and batch handouts, each labelled with its source. Assiut sheets and department lectures remain primary.') + '</p></details>';
+      'Case Scenario (v13.3) أداة تعليمية لطلبة طب أسيوط لتحضير الحالات والشيتس. اكتب الحروف الأولى بس، من غير اسم كامل ولا رقم قومي ولا تليفون. في وضع الضيف حالاتك على جهازك بس؛ ولو سجلت دخول، حالاتك وتقدمك وإعداداتك بتتزامن لحسابك انت بس وتلاقيها على أي جهاز. صور التحاليل والـECG بتفضل على الجهاز ومش بتتزامن. بنك الأسئلة وشيتات OSCE من مواد DocTorial ومصادر الدفعة كما هو مكتوب جنب كل سؤال، ومفيش بنوك من كتب تجارية. المحتوى للمراجعة والتدريب ولا يغني عن الحكم الإكلينيكي ولا محاضرات القسم. قوالب الباطنة وحدود العلامات الحيوية بتصرف من Allam’s Clinical Examination للدكتور M. Allam (2020-2021) مع أرقام الصفحات، وقوالب السايك فيها إضافات بتصرف من تفريغ OSCE د. أميرة، وقوالب الأطفال والنسا من شيتات وسيشنز OSCE وهاندأوتات الدفعات بتصرف وبمصدر كل قالب. شيتات أسيوط ومحاضرات القسم هي الأساس.',
+      'Case Scenario v13.3 is an educational case-preparation tool for Assiut medical students. Record initials only — no full name, national ID or phone number. In guest mode your cases stay on this device; if you sign in, your cases, progress and settings sync only to your own account for use on any device. Lab/ECG photos stay on the device and are not synced. The question bank and OSCE sheets come from DocTorial materials and batch sources, tagged beside each question, with no commercial textbook banks. Content is for revision and training and does not replace clinical judgement or department lectures. Internal-medicine templates and vital bands are paraphrased from Allam’s Clinical Examination, Dr M. Allam (2020-2021), with page refs; Psychiatry templates include paraphrased additions from Dr Amira’s OSCE transcript; Pediatrics and OB/GYN templates are paraphrased from our OSCE session sheets and batch handouts, each labelled with its source. Assiut sheets and department lectures remain primary.') + '</p></details>';
   }
 
   function moreDetails(title, body, open, cls) {
